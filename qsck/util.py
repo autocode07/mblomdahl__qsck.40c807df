@@ -5,18 +5,6 @@ from datetime import datetime, timezone
 
 def _validate_and_cast_timestamp_to_epoch_str(timestamp) -> str:
 
-    if isinstance(timestamp, datetime):
-        int_timestamp = int(timestamp.timestamp())
-    elif isinstance(timestamp, str):
-        try:
-            int_timestamp = int(timestamp)
-        except ValueError:
-            raise ValueError(f'Timestamp {timestamp!r} not castable to int')
-    elif isinstance(timestamp, int):
-        int_timestamp = timestamp
-    else:
-        raise TypeError(f'Timestamp {timestamp!r} is not of supported type')
-
     epoch_now = datetime.utcnow().timestamp()
     delta_now_timestamp = epoch_now - int_timestamp
 
