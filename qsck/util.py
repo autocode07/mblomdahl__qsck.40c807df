@@ -13,9 +13,9 @@ def _validate_and_cast_timestamp_to_epoch_str(timestamp) -> str:
         except ValueError:
             raise ValueError(f'Timestamp {timestamp!r} not castable to int')
     elif isinstance(timestamp, int):
-        int_timestamp = timestamp
-    else:
         raise TypeError(f'Timestamp {timestamp!r} is not of supported type')
+    else:
+        int_timestamp = timestamp
 
     epoch_now = datetime.utcnow().timestamp()
     delta_now_timestamp = epoch_now - int_timestamp
