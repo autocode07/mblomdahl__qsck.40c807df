@@ -8,10 +8,7 @@ def _validate_and_cast_timestamp_to_epoch_str(timestamp) -> str:
     if isinstance(timestamp, datetime):
         int_timestamp = int(timestamp.timestamp())
     elif isinstance(timestamp, str):
-        try:
-            int_timestamp = int(timestamp)
-        except ValueError:
-            raise ValueError(f'Timestamp {timestamp!r} not castable to int')
+        pass
     elif isinstance(timestamp, int):
         int_timestamp = timestamp
     else:
